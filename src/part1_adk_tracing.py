@@ -92,7 +92,10 @@ async def run_part1_google_adk(langfuse) -> None:
     if not (trace_name and tags and metadata):
         todo_missing("TODO 4")
 
-    with propagate_attributes(trace_name=trace_name, tags=tags, metadata=metadata):
+    with (
+        propagate_attributes(trace_name=trace_name, tags=tags, metadata=metadata),
+        langfuse.start_as_current_observation(name=trace_name, metadata=metadata),
+    ):
         async for event in runner.run_async(user_id=USER_ID, session_id=SESSION_ID_2, new_message=user_msg):
             if event.is_final_response():
                 if event.content and event.content.parts:
@@ -130,7 +133,10 @@ async def run_part1_google_adk(langfuse) -> None:
 
     # Có thể đổi chủ đề tìm hiểu tại đây
     topic = types.Content(role="user", parts=[types.Part(text="The Langfuse platform")])
-    with propagate_attributes(trace_name="research-pipeline", tags=["google-adk", "multi-agent"]):
+    with (
+        propagate_attributes(trace_name="research-pipeline", tags=["google-adk", "multi-agent"]),
+        langfuse.start_as_current_observation(name="research-pipeline"),
+    ):
         async for event in pipeline_runner.run_async(
             user_id=USER_ID, session_id=PIPELINE_SESSION_ID, new_message=topic
         ):
