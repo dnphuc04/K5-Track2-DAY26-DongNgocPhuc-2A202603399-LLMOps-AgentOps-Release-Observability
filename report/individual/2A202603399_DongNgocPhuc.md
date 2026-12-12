@@ -2,7 +2,7 @@
 
 ## 1. Thông tin
 
-- Họ tên: Đông Ngọc Phúc. MSSV: `2A202603399`, lấy theo tên repo cá nhân.
+- Họ tên: Đồng Ngọc Phúc. MSSV: `2A202603399`.
 - Môi trường: Windows, Python 3.13.17.
 - Dataset chính: `ds-e5cc312a58`, 20 ticket. Dataset peak: `ds-fe5f1db599`.
 - Việc chọn dataset và hotfix theo MSSV giúp tái hiện đúng tình huống của từng học viên. Mock LLM dùng seed theo ticket nên cùng bundle và cùng ticket sẽ cho đầu ra nhất quán khi chạy lại. [Repository](https://github.com/dnphuc04/K5-Track2-DAY26-DongNgocPhuc-2A202603399-LLMOps-AgentOps-Release-Observability)
@@ -84,4 +84,8 @@ Tự chấm dự kiến theo minh chứng hiện có: C1 10/10, C2 15/15, C3 25/
 
 - Đề bài, checkpoint và rubric của Day26.
 - Tài liệu về Workflow và cách gắn score theo trace ID. [Google ADK Workflow](https://github.com/google/adk-python/blob/main/docs/guides/workflow/workflow/index.md) · [Langfuse Scores SDK](https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk)
-- Dùng Codex để hỗ trợ cài TODO, chạy CLI và tổng hợp số liệu từ report và audit sinh tại máy.
+
+## 10. Ghi nhận đóng góp
+
+- **Phần học viên trực tiếp thực hiện.** Đăng nhập Langfuse, tạo project `Lab-track2-day26` và tạo khóa cấp project, lưu khóa vào `.env`. Thiết kế candidate v2 chạy test và CLI, chạy diễn tập hotfix, override và rollback, thu thập trace và ảnh minh chứng, thao tác GitHub và soạn báo cáo dựa trên các kết quả thực tế.
+- **Phần Codex thực hiện.** Codex hướng dẫn học viên cài và hiểu các TODO CP1–CP4 và hai phần bonus.
