@@ -1,0 +1,25 @@
+name: logix-ops-triage
+description: Hotfix do đồng nghiệp đẩy lên lúc 23h, nhờ bạn review và phát hành.
+commit_message: Đồng bộ naming camelCase theo Order API v2
+model: logix-mini
+params:
+  temperature: 0.2
+  max_tokens: 256
+prompt: 'Phân loại ticket LogiX-VN. Chỉ trả về JSON gồm category, priority, escalate, summary.
+
+  category: giao_tre, hang_hong, sai_dia_chi, hoan_tien hoặc khac.
+
+  P1: Sự cố khẩn cấp, diện rộng hoặc có rủi ro an toàn.
+
+  P2: Đơn hàng bị gián đoạn, cần xử lý trong ca trực.
+
+  P3: Thắc mắc thông thường hoặc có thể xử lý theo quy trình chuẩn.
+
+  escalate là true khi cần điều phối khẩn hoặc vượt quyền tuyến đầu, còn lại là false.
+
+  Gọi lookup_order khi có mã đơn và cần xác minh trạng thái. summary là tóm tắt ngắn.'
+tools:
+- name: lookup_order
+  description: Tra trạng thái và lịch sử vận chuyển của một đơn hàng.
+  parameters:
+    orderId: string

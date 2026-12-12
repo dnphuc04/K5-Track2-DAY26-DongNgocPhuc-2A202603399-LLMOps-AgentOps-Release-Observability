@@ -7,20 +7,59 @@
       "bundle_path": "release/bundles/v1.yaml",
       "model": "logix-mini",
       "commit_message": "v1 baseline production",
-      "created_at": "2026-12-12T16:38:32+00:00",
-      "langfuse_version": null
+      "created_at": "2026-12-12T16:43:35+00:00",
+      "langfuse_version": 1
+    },
+    {
+      "version": 2,
+      "digest": "sha256:47b38a857f4e66cc",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "Quy định P1–P3 theo tác động và chỉ chuyển cấp khi cần can thiệp.",
+      "created_at": "2026-12-12T16:43:57+00:00",
+      "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:a07047d2f1c6e5cc",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Đồng bộ naming camelCase theo Order API v2",
+      "created_at": "2026-12-12T16:44:14+00:00",
+      "langfuse_version": 3
     }
   ],
   "labels": {
-    "production": 1
+    "production": 2
   },
   "label_history": [
     {
       "label": "production",
       "from": null,
       "to": 1,
-      "at": "2026-12-12T16:38:32+00:00",
+      "at": "2026-12-12T16:43:36+00:00",
       "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T16:44:05+00:00",
+      "reason": "gate PASS (rel-fe24332636)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T16:44:21+00:00",
+      "reason": "emergency-promotion-v1: Diễn tập yêu cầu phát hành khẩn của Sales (INC-26399)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T16:44:28+00:00",
+      "reason": "rollback: Khôi phục chất lượng phân loại sau hotfix (INC-26399)"
     }
   ]
 }
